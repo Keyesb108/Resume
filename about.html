@@ -4,148 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About & Contact | Augustin Bril</title>
-    <style>
-        :root {
-            --bg-color: #f4f3ef;
-            --text-main: #111111;
-            --text-muted: #555555;
-            --border-color: #d8d6cf;
-            --font-mono: 'Courier New', Courier, monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-mono);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 40px 20px 80px 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 860px;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 50px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 20px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
-            font-size: 1rem;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            color: var(--text-main);
-            text-transform: uppercase;
-        }
-
-        .logo-icon {
-            width: 12px;
-            height: 12px;
-            background: currentColor;
-            display: inline-block;
-        }
-
-        nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        nav a:hover {
-            color: var(--text-main);
-            text-decoration: underline;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 25px;
-            font-weight: 400;
-        }
-
-        .contact-box {
-            border: 1px solid var(--text-main);
-            padding: 25px;
-            background: #eae8e1;
-            margin-top: 20px;
-        }
-
-        .contact-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.95rem;
-        }
-
-        .contact-row:last-child {
-            border-bottom: none;
-        }
-
-        @media (max-width: 700px) {
-            header { flex-direction: column; align-items: flex-start; gap: 15px; }
-            .contact-row { flex-direction: column; gap: 5px; }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <a href="index.html" class="logo">
-            <span class="logo-icon"></span> AUGUSTIN BRIL
-        </a>
-        <nav>
-            <a href="about.html">About & Contact</a>
-            <a href="portfolio.html">Portfolio</a>
-            <a href="cv.html">CV / Resume</a>
-        </nav>
-    </header>
-
-    <h1>About & Contact</h1>
-
-    <div class="contact-box">
-        <div class="contact-row">
-            <span>Téléphone :</span>
-            <strong>+33 6 29 14 10 00</strong>
-        </div>
-        <div class="contact-row">
-            <span>Email :</span>
-            <strong>augustin.bril@gmail.com</strong>
-        </div>
-        <div class="contact-row">
-            <span>GitHub :</span>
-            <strong><a href="https://github.com/keyesb108" target="_blank" style="color: inherit;">keyesb108</a></strong>
-        </div>
-        <div class="contact-row">
-            <span>Discord :</span>
-            <strong>keyesb108</strong>
-        </div>
-
+<div class="frame">
+    <div class="topbar">
+        <div class="crumbs"><a href="index.html">Augustin Bril</a><span class="sep">/</span>About &amp; Contact</div>
+        <div class="url">keyesb108.github.io/Resume</div>
+        <div class="pageno">Page 002</div>
     </div>
+
+    <nav class="tabs">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About &amp; Contact</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="cv.html">CV / Resume</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="side">
+            <div class="side-inner">
+                <img class="board" src="images/board.svg" alt="">
+                <div class="caption">AB-01 &middot; Contact</div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <h1>About &amp; Contact</h1>
+
+            <h2 class="label"><span class="idx">01</span>Contact</h2>
+            <table class="spec">
+                <thead>
+                    <tr><th>Canal</th><th>Coordonnées</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Téléphone</th><td class="strong"><a href="tel:+33629141000">+33 6 29 14 10 00</a></td></tr>
+                    <tr><th scope="row">Email</th><td class="strong"><a href="mailto:augustin.bril@gmail.com">augustin.bril@gmail.com</a></td></tr>
+                    <tr><th scope="row">GitHub</th><td class="strong"><a href="https://github.com/keyesb108" target="_blank" rel="noopener">keyesb108</a></td></tr>
+                    <tr><th scope="row">Discord</th><td class="strong">keyesb108</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <div class="foot"><span>Augustin Bril</span><span>keyesb108.github.io/Resume</span></div>
 </div>
 
 </body>
