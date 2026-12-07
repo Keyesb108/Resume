@@ -1,0 +1,23 @@
+% ============================================================
+% Shared settings for both CVs (fonts, margins, colours, macros).
+% You normally do NOT need to edit this file; edit cv_fr.tex / cv_en.tex.
+% ============================================================
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.5cm,top=1.25cm,bottom=1.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{parskip}
+\pagestyle{empty}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1.2pt,topsep=1.5pt}
+\titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3.5pt}
+\newcommand{\cvline}[2]{\noindent\textbf{#1}\hfill #2\\}
+\newcommand{\role}[3]{\noindent\textbf{#1}\hfill \textit{#2}\\#3}

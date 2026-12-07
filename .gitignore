@@ -1,0 +1,7 @@
+# LaTeX build leftovers (the final CV_*.pdf files are kept)
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
