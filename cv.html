@@ -8,46 +8,39 @@
 </head>
 <body>
 
-<div class="frame">
-    <div class="topbar">
-        <div class="crumbs"><a href="index.html">Augustin Bril</a><span class="sep">/</span>CV / Resume</div>
-        <div class="url">keyesb108.github.io/Resume</div>
-        <div class="pageno">Page 004</div>
+<div class="shell">
+    <!-- Layer 2: floating menu bar -->
+    <header class="menubar">
+        <a class="brand" href="index.html">Augustin Bril</a>
+        <nav class="menu">
+            <a href="cv.html" aria-current="page">Resume/CV</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="about.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Layer 3: content panel -->
+    <main class="panel">
+    <h1>CV / Resume</h1>
+
+    <div class="toolbar">
+        <div class="actions">
+            <a href="#fr" id="btn-fr" class="btn active">Français</a>
+            <a href="#en" id="btn-en" class="btn">English</a>
+        </div>
+        <div class="actions">
+            <a href="cv/CV_FR.pdf" id="btn-download" class="btn" download="CV_Augustin_Bril_FR.pdf">Télécharger le PDF</a>
+            <a href="cv/CV_FR.pdf" id="btn-open" class="btn" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
+        </div>
     </div>
 
-    <nav class="tabs">
-        <a href="index.html">Home</a>
-        <a href="about.html">About &amp; Contact</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="cv.html" aria-current="page">CV / Resume</a>
-    </nav>
+    <iframe id="viewer" class="viewer-frame" title="CV d'Augustin Bril" src="cv/CV_FR.pdf#view=FitH"></iframe>
 
-    <div class="layout">
-        <aside class="side">
-            <div class="side-inner">
-                <div class="stack">
-                    <div class="group">Language</div>
-                    <a href="#fr" id="btn-fr" class="btn active">Français</a>
-                    <a href="#en" id="btn-en" class="btn">English</a>
-
-                    <div class="group">Document</div>
-                    <a href="cv/CV_FR.pdf" id="btn-download" class="btn" download="CV_Augustin_Bril_FR.pdf">Télécharger le PDF</a>
-                    <a href="cv/CV_FR.pdf" id="btn-open" class="btn" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
-                </div>
-            </div>
-        </aside>
-
-        <main class="main cv-main">
-            <iframe id="viewer" class="viewer-frame" title="CV d'Augustin Bril" src="cv/CV_FR.pdf#view=FitH"></iframe>
-
-            <p class="hint">
-                Le PDF ne s'affiche pas (certains navigateurs mobiles) ? Utilisez les boutons, ou les liens directs :
-                <a href="cv/CV_FR.pdf">CV en français</a> · <a href="cv/CV_EN.pdf">CV in English</a>.
-            </p>
-        </main>
-    </div>
-
-    <div class="foot"><span>Augustin Bril</span><span>keyesb108.github.io/Resume</span></div>
+    <p class="hint">
+        Le PDF ne s'affiche pas (certains navigateurs mobiles) ? Utilisez les boutons, ou les liens directs :
+        <a href="cv/CV_FR.pdf">CV en français</a> · <a href="cv/CV_EN.pdf">CV in English</a>.
+    </p>
+    </main>
 </div>
 
 <script>
