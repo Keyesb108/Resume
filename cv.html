@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | Augustin Bril</title>
+    <style>
+        :root {
+            --bg-color: #f4f3ef;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --text-light: #777777;
+            --border-color: #d8d6cf;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px 80px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 860px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .logo-icon {
+            width: 12px;
+            height: 12px;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* --- Toolbar: language switch + actions --- */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .lang-switch,
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid var(--text-main);
+            padding: 8px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-main);
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: #ebe9e1;
+        }
+
+        .btn.active {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* --- PDF viewer --- */
+        .viewer-frame {
+            width: 100%;
+            height: 85vh;
+            min-height: 520px;
+            border: 1px solid var(--text-main);
+            background: #ebe9e1;
+            display: block;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .hint a {
+            color: var(--text-main);
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 2rem; }
+            header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .viewer-frame { height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-icon"></span> AUGUSTIN BRIL
+        </a>
+        <nav>
+            <a href="about.html">About & Contact</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="cv.html">CV / Resume</a>
+        </nav>
+    </header>
+
+    <h1>CV / Resume</h1>
+
+    <div class="toolbar">
+        <div class="lang-switch">
+            <a href="#fr" id="btn-fr" class="btn active">Français</a>
+            <a href="#en" id="btn-en" class="btn">English</a>
+        </div>
+        <div class="actions">
+            <a href="cv/CV_FR.pdf" id="btn-download" class="btn" download="CV_Augustin_Bril_FR.pdf">Télécharger le PDF</a>
+            <a href="cv/CV_FR.pdf" id="btn-open" class="btn" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
+        </div>
+    </div>
+
+    <iframe id="viewer" class="viewer-frame" title="CV d'Augustin Bril" src="cv/CV_FR.pdf#view=FitH"></iframe>
+
+    <p class="hint">
+        Le PDF ne s'affiche pas (certains navigateurs mobiles) ? Utilisez les boutons ci-dessus, ou les liens directs :
+        <a href="cv/CV_FR.pdf">CV en français</a> · <a href="cv/CV_EN.pdf">CV in English</a>.
+    </p>
+</div>
+
+<script>
+    // To add a language later: add a file cv/CV_XX.pdf, one entry here, and one button above.
+    var CVS = {
+        fr: { file: 'cv/CV_FR.pdf', name: 'CV_Augustin_Bril_FR.pdf', label: 'Télécharger le PDF', open: 'Ouvrir dans un onglet' },
+        en: { file: 'cv/CV_EN.pdf', name: 'CV_Augustin_Bril_EN.pdf', label: 'Download PDF',      open: 'Open in a tab' }
+    };
+
+    function showCV(lang) {
+        var cv = CVS[lang] || CVS.fr;
+        lang = CVS[lang] ? lang : 'fr';
+
+        document.getElementById('viewer').src = cv.file + '#view=FitH';
+
+        var dl = document.getElementById('btn-download');
+        dl.href = cv.file;
+        dl.setAttribute('download', cv.name);
+        dl.textContent = cv.label;
+
+        var op = document.getElementById('btn-open');
+        op.href = cv.file;
+        op.textContent = cv.open;
+
+        Object.keys(CVS).forEach(function (key) {
+            document.getElementById('btn-' + key).classList.toggle('active', key === lang);
+        });
+    }
+
+    function langFromHash() {
+        return window.location.hash.replace('#', '').toLowerCase();
+    }
+
+    window.addEventListener('hashchange', function () { showCV(langFromHash()); });
+    if (langFromHash() in CVS) { showCV(langFromHash()); }
+</script>
+
+</body>
+</html>
