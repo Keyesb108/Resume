@@ -1,81 +1,121 @@
 % ============================================================
-% ENGLISH CV  ->  builds to CV_EN.pdf
-% Edit the text below, commit, and the PDF rebuilds automatically.
+% ENGLISH CV - Augustin BRIL
+% Compile with pdflatex.
 % ============================================================
-\input{preamble}
-\hypersetup{pdftitle={CV - Augustin BRIL (EN)},pdfauthor={Augustin BRIL}}
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\pagestyle{empty}
+
+% ---------------- COLOURS ----------------
+\definecolor{cvblue}{RGB}{20,50,110}   % dark blue for section titles
+\hypersetup{colorlinks=true,urlcolor=black,pdftitle={CV - Augustin BRIL},pdfauthor={Augustin BRIL}}
+
+% ---------------- SPACING ----------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\setlist[itemize]{label=\textbullet,leftmargin=1.1em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+
+% Section titles: blue small caps with a blue rule; space only before/after
+\titleformat{\section}{\color{cvblue}\large\bfseries\scshape}{}{0pt}{}[{\color{cvblue}\titlerule}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+% \cvline{Institution}{Dates}
+\newcommand{\cvline}[2]{\textbf{#1}\hfill #2\\}
+% \role{Organisation}{Dates}{Position or project title}
+\newcommand{\role}[3]{\textbf{#1}\hfill\textit{#2}\\\textit{#3}\par}
+% Small gap between two entries of the same section
+\newcommand{\entrygap}{\vspace{2pt}}
+
 \begin{document}
-\selectlanguage{english}
+
+% ---------------- HEADER ----------------
 \begin{center}
-{\LARGE\textbf{Augustin BRIL}}\\[2pt]
-Paris / Courbevoie, France \textbullet\ +33 6 29 14 10 00 \textbullet\ \href{mailto:augustin.bril@gmail.com}{augustin.bril@gmail.com}\\
-\href{https://keyesb108.github.io/Resume/}{keyesb108.github.io/Resume} \textbullet\ \href{https://keyesb108.github.io/Resume/portfolio.html}{Portfolio} \textbullet\ Engineering Student -- ESILV
+{\LARGE\textbf{Augustin BRIL}}\\[1pt]
+Engineering Student \textbullet\ ESILV Paris\\
++33 6 29 14 10 00 \textbullet\ \href{mailto:augustin.bril@gmail.com}{augustin.bril@gmail.com} \textbullet\
+\href{https://keyesb108.github.io/Resume/portfolio.html}{Portfolio} \textbullet\
+\href{https://www.linkedin.com/in/augustin-bril}{linkedin.com/in/augustin-bril}
 \end{center}
+\vspace{-6pt}
 
+% ---------------- PROFILE ----------------
 \section{Profile}
-Second-year student in ESILV's integrated engineering preparatory programme, English track, pursuing a future specialisation in cybersecurity and seeking a 2--3 month internship in electrical engineering between June and September. International French--English bilingual profile with hands-on experience in programming, CAD, 3D printing, and electronics prototyping, combining experimental rigour with collaborative teamwork.
+Second-year student in ESILV's integrated preparatory programme (English track), aiming to specialise in cybersecurity. International, bilingual profile seeking a 2--3 month electrical engineering internship (June--September).
 
+% ---------------- EDUCATION ----------------
 \section{Education}
-\cvline{ESILV -- Léonard de Vinci Engineering School, Paris, France}{2025 -- Present}
-Second year of the integrated preparatory engineering programme, English track. Intended specialisation: Cybersecurity.
+\cvline{ESILV -- Léonard de Vinci Engineering School, Paris, France}{2025 -- present}
+Second year of the integrated preparatory programme, English track. Intended specialisation: cybersecurity.\par\entrygap
+\textbf{International School of The Hague, Netherlands} -- Bilingual English/French IB Diploma\hfill 2023 -- 2025\par\entrygap
+\textbf{Bonn International School, Germany} -- IB Middle Years Programme (Y10 and Y11)\hfill 2021 -- 2023\par
 
-\cvline{International School of The Hague, The Hague, Netherlands}{2023 -- 2025}
-International Baccalaureate Diploma Programme (IB DP), bilingual English/French diploma awarded in 2025.
-
-\cvline{Bonn International School, Bonn, Germany}{2021 -- 2023}
-International Baccalaureate Middle Years Programme (IB MYP), Years 10 and 11.
-
-\cvline{Collège Stanislas, Paris, France}{2018 -- 2021}
-French national curriculum, Years 8--10.
-
-\cvline{Lycée Chateaubriand, Rome, Italy}{2015 -- 2018}
-French national curriculum, Years 5--7.
-
+% ---------------- EXPERIENCE ----------------
 \section{Experience}
-\role{DeVinci Junior (Junior Enterprise), Nanterre, France}{Oct. -- Nov. 2026}{Technical Study Consultant -- Integrated mixer cap (Client: FB Product, ref. RM-1026-1063-000-0760).}
+\role{DeVinci Junior (ESILV's Junior Enterprise), Nanterre}{Oct. -- Nov. 2026}{Technical Study Consultant: mixing cap for an industrial detergent manufacturer (sole engineer on the mission)}
 \begin{itemize}
-\item Conducted state-of-the-art review, functional specifications, and packaging dimension analysis (4,850 ml bottle and 150 ml additive).
-\item Created preliminary 3D CAD design in Onshape Professional along with an animated 3D demo video and explanatory diagrams.
-\item Delivered study milestones on schedule (3 JEH mission).
+\item Led the full study alone in 6 weeks: market review, patent analysis, specification validated with the client.
+\item Designed a gasket-free two-part cap in Onshape, storing an additive inside the container without altering it.
+\item Integrated moulding and filling constraints; presented the solution as a 3D animation and iterated with the client.
 \end{itemize}
-
-\role{Mon Marché, Puteaux, France}{July 2026}{Store Associate -- Shelves and checkout.}
+\entrygap
+\role{Saint Joseph des Tanneries, summer camp}{13 -- 27 July 2026}{Volunteer Camp Counsellor, BAFA practical placement (French youth-leader certification, in progress)}
 \begin{itemize}
-\item Managed shelf stocking, inventory organisation, and store floor presentation.
-\item Handled customer checkout and service reliably and efficiently.
+\item Organised and ran the camp's Olympics; led sports activities and hikes.
+\item Designed and led story-driven group games and craft activities (including a giant cardboard condor).
+\item Supported the children throughout the stay, listening to them and being there for them in difficult moments.
 \end{itemize}
+\entrygap
+\role{Mon Marché, Puteaux}{July 2026}{Store Associate (summer job): shelf stocking, inventory, checkout and customer service}
 
+% ---------------- PROJECTS ----------------
 \section{Selected Projects}
-\role{PIX1 -- Firefighter Ladder, ESILV}{2025 -- 2026}{Six-person team; Excellence Project Award, Team 401E (English Track).}
+\role{PIX1 (Imagination and Exploration Project), ESILV}{2025 -- 2026}{Three-axis firefighter ladder model: six-person team, English Track}
 \begin{itemize}
-\item Designed the extension and elevation mechanism in 3D CAD for a prototype combining 3D printing and laser-cut wood.
-\item Delivered 2.13$\times$ extension (2$\times$ requirement), adjustable 0--90\textdegree{} elevation, 360\textdegree{} rotation, and 2 kg load capacity (10$\times$ requirement).
-\item Built hands-on experience managing tolerances within a multi-material mechanical assembly.
+\item Designed the ladder's extension and elevation mechanisms in Onshape.
+\item Built and assembled the ladder using 3D printing and laser-cut MDF, managing tolerances between materials.
+\item Exceeded all requirements (2.13$\times$ extension vs 2$\times$, 360\textdegree{} rotation vs 90\textdegree, 10$\times$ the load): Excellence Award.
+\end{itemize}
+\entrygap
+\role{Extended Essay: Propeller Pitch \& Thrust (IB Physics HL)}{2024 -- 2025}{Independent theoretical and experimental research paper}
+\begin{itemize}
+\item Designed and built a custom test bench to measure propeller thrust as a function of blade pitch (0--45\textdegree).
+\item Rigorous protocol (controlled variables, repeated trials, uncertainty analysis); less than 15\% deviation from theory.
+\item Assessed the setup's limits and proposed concrete improvements to increase measurement precision.
+\end{itemize}
+\entrygap
+\role{Automatic Medicine Dispenser: IB MYP Personal Project}{2021 -- 2022}{Independent prototype for elderly and disabled users}
+\begin{itemize}
+\item Taught myself Arduino programming (servo motors, I2C LCD screen, buzzer) for automatic, scheduled dispensing.
+\item Designed and 3D-printed a modular PLA housing that adapts to the size and number of medicines.
 \end{itemize}
 
-\role{Propeller Pitch \& Dynamic Thrust Analysis -- IB Physics HL}{2024 -- 2025}{Independent theoretical and experimental study.}
+% ---------------- SKILLS ----------------
+\section{Skills}
 \begin{itemize}
-\item Investigated how 0\textdegree{}--45\textdegree{} blade-pitch angles affect thrust at 3,000 RPM using a custom-built test rig.
-\item Designed a 3D-printed stand; used a DC motor and anemometer to calculate force in newtons and compare measurements with aerodynamic models.
+\item \textbf{Programming:} Python, SQL and C\# (intermediate); Java, Kotlin and Arduino/C++ (beginner).
+\item \textbf{CAD \& fabrication:} Onshape (advanced, 6 years), Fusion 360 (intermediate, 3 years), Tinkercad; Bambu Lab and Prusa certified; laser cutting.
+\item \textbf{Engineering methods:} functional analysis and specifications, patent research, design for injection moulding, tolerance management, embedded electronics.
+\item \textbf{IT \& networking:} Linux (Kali, Tails OS), virtual machines, home server (ZimaOS, Jellyfin), remote desktop, VPN (Tailscale), GitHub.
 \end{itemize}
 
-\role{Automatic Medicine Dispenser -- IB MYP Personal Project}{2021 -- 2022}{End-to-end independently built prototype.}
+% ---------------- LANGUAGES ----------------
+\section{Languages}
+\textbf{French:} native \ \textbullet\  \textbf{English:} C1 (TOEFL, 2026) \ \textbullet\  \textbf{German, Italian, Spanish:} beginner
+
+% ---------------- INTERESTS ----------------
+\section{Interests}
 \begin{itemize}
-\item Designed and 3D-printed a modular PLA medicine dispenser with magnetic snap-together modules intended to support scheduled medication intake.
-\item Programmed an Arduino to control servo motors; integrated an I2C LCD display and buzzer for schedules and reminders.
-\item Troubleshot C++ libraries and tested materials.
+\item \textbf{Sport \& engagement:} bouldering (7a, 5 years), swimming (10 years), tennis (7 years), badminton (4 years), scouting (6 years).
+\item \textbf{Hobbies:} homelabbing (self-hosted server, VMs, remote access), drones (AlphaTango C0--C2 training), 3D printing, science fiction.
 \end{itemize}
 
-\section{Awards}
-\begin{itemize}
-\item 2026 -- PIX1 Excellence Project Award, ESILV; 2025 -- Bilingual International Baccalaureate Diploma; IB Certificate for Outstanding Results in English B.
-\item 2024 -- IB Recognition Certificate, ``Principled'' learner-profile attribute; 2023 -- Bilingual IB MYP Certificate; 2021 -- French Brevet, Highest Honours (Très Bien).
-\end{itemize}
-
-\section{Skills and Interests}
-\textbf{Programming:} C\#, Java, Kotlin, Python, Arduino/C++.\\
-\textbf{Design and prototyping:} 3D CAD, 3D printing, laser cutting, embedded electronics, tolerance management.\\
-\textbf{Languages:} French (native), English (fluent), Italian (fluent).\\
-\textbf{Additional:} problem solving, analytical thinking, teamwork, project management, drone piloting, cybersecurity challenges.\\
-\textbf{Engagement and interests:} BAFA in progress (general training passed with UCPA AURA; 15-day practical training favourably completed at a summer camp with Saint Joseph des Tanneries), scouting (6 years), swimming (10 years), tennis (7 years), badminton (4 years).
 \end{document}

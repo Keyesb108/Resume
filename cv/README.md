@@ -6,7 +6,6 @@ The CV page (`cv.html`) shows and links to two PDFs in this folder:
 |---|---|
 | `cv_fr.tex` | French CV source. **Edit this.** |
 | `cv_en.tex` | English CV source. **Edit this.** |
-| `preamble.tex` | Shared fonts, margins and style. Rarely needs touching. |
 | `CV_FR.pdf`, `CV_EN.pdf` | The PDFs the website shows. Built from the `.tex` files. |
 
 ## Easiest way (no software needed)
@@ -25,6 +24,7 @@ You can follow the build under the **Actions** tab. If it shows a red cross, ope
 
 ## Tips
 
+- Each `.tex` file is self-contained (its own fonts, colours and margins at the top), so changing the look of one does not change the other.
 - Keep FR and EN in sync: a new job or project goes in both files.
-- Each entry is a `\role{Title}{Dates}{Subtitle}` block followed by an `itemize` list. Copy an existing block to add one.
+- Each entry is a `\role{Organisation}{Dates}{Title}` block followed by an `itemize` list. Copy an existing block to add one.
 - The `.tex` files must stay in the `cv/` folder (the workflow only runs for changes there).

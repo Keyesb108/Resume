@@ -1,81 +1,121 @@
 % ============================================================
-% FRENCH CV  ->  builds to CV_FR.pdf
-% Edit the text below, commit, and the PDF rebuilds automatically.
+% CV FRANÇAIS - Augustin BRIL
+% Compiler avec pdflatex.
 % ============================================================
-\input{preamble}
-\hypersetup{pdftitle={CV - Augustin BRIL (FR)},pdfauthor={Augustin BRIL}}
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\pagestyle{empty}
+
+% ---------------- COULEURS ----------------
+\definecolor{cvblue}{RGB}{20,50,110}   % bleu foncé des titres de section
+\hypersetup{colorlinks=true,urlcolor=black,pdftitle={CV - Augustin BRIL},pdfauthor={Augustin BRIL}}
+
+% ---------------- ESPACEMENTS ----------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\setlist[itemize]{label=\textbullet,leftmargin=1.1em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+
+% Titres de section : bleu, petites capitales, filet bleu ; espace uniquement avant/après
+\titleformat{\section}{\color{cvblue}\large\bfseries\scshape}{}{0pt}{}[{\color{cvblue}\titlerule}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+% \cvline{Établissement}{Dates}
+\newcommand{\cvline}[2]{\textbf{#1}\hfill #2\\}
+% \role{Organisation}{Dates}{Intitulé du poste ou du projet}
+\newcommand{\role}[3]{\textbf{#1}\hfill\textit{#2}\\\textit{#3}\par}
+% Petit espace entre deux entrées d'une même section
+\newcommand{\entrygap}{\vspace{2pt}}
+
 \begin{document}
-\selectlanguage{french}
+
+% ---------------- EN-TÊTE ----------------
 \begin{center}
-{\LARGE\textbf{Augustin BRIL}}\\[2pt]
-Paris / Courbevoie, France \textbullet\ +33 6 29 14 10 00 \textbullet\ \href{mailto:augustin.bril@gmail.com}{augustin.bril@gmail.com}\\
-\href{https://keyesb108.github.io/Resume/}{keyesb108.github.io/Resume} \textbullet\ \href{https://keyesb108.github.io/Resume/portfolio.html}{Portfolio} \textbullet\ Étudiant ingénieur -- ESILV
+{\LARGE\textbf{Augustin BRIL}}\\[1pt]
+Étudiant ingénieur \textbullet\ ESILV Paris\\
++33 6 29 14 10 00 \textbullet\ \href{mailto:augustin.bril@gmail.com}{augustin.bril@gmail.com} \textbullet\
+\href{https://keyesb108.github.io/Resume/portfolio.html}{Portfolio} \textbullet\
+\href{https://www.linkedin.com/in/augustin-bril}{linkedin.com/in/augustin-bril}
 \end{center}
+\vspace{-6pt}
 
+% ---------------- PROFIL ----------------
 \section{Profil}
-Étudiant en deuxième année du cycle préparatoire intégré de l'ESILV, parcours anglophone, visant une spécialisation en cybersécurité et à la recherche d'un stage de 2 à 3 mois en génie électrique entre juin et septembre. Profil international bilingue français--anglais, avec une pratique concrète de la programmation, de la CAO, de l'impression 3D et du prototypage électronique, alliant rigueur expérimentale et travail en équipe.
+Étudiant en 2\textsuperscript{e} année de prépa intégrée à l'ESILV (parcours anglophone), visant la cybersécurité. Profil international et bilingue, à la recherche d'un stage de 2 à 3 mois en génie électrique (juin -- septembre).
 
+% ---------------- FORMATION ----------------
 \section{Formation}
 \cvline{ESILV -- École d'Ingénieurs Léonard de Vinci, Paris, France}{2025 -- présent}
-Deuxième année de prépa intégrée, parcours anglophone. Spécialisation visée : cybersécurité.
+Deuxième année de prépa intégrée, parcours anglophone. Spécialisation visée : cybersécurité.\par\entrygap
+\textbf{International School of The Hague, Pays-Bas} -- IB DP bilingue anglais/français\hfill 2023 -- 2025\par\entrygap
+\textbf{Bonn International School, Allemagne} -- Programme IB MYP (Y10 et Y11)\hfill 2021 -- 2023\par
 
-\cvline{International School of The Hague, La Haye, Pays-Bas}{2023 -- 2025}
-Baccalauréat International (IB DP), bilingue anglais/français, obtenu en 2025.
-
-\cvline{Bonn International School, Bonn, Allemagne}{2021 -- 2023}
-Programme IB MYP, années Y10 et Y11.
-
-\cvline{Collège Stanislas, Paris, France}{2018 -- 2021}
-Cursus français : 5\textsuperscript{e}, 4\textsuperscript{e} et 3\textsuperscript{e}.
-
-\cvline{Lycée Chateaubriand, Rome, Italie}{2015 -- 2018}
-Cursus français : CM1, CM2 et 6\textsuperscript{e}.
-
+% ---------------- EXPÉRIENCE ----------------
 \section{Expérience}
-\role{DeVinci Junior (Junior-Entreprise), Nanterre, France}{Oct. -- Nov. 2026}{Mission d'étude technique -- Bouchon mélangeur intégré (Client : FB Product, réf. RM-1026-1063-000-0760).}
+\role{DeVinci Junior (Junior-Entreprise de l'ESILV), Nanterre}{Oct. -- Nov. 2026}{Chargé d'étude technique : bouchon mélangeur pour un industriel de la détergence (seul sur la mission)}
 \begin{itemize}
-\item Réalisé l'état de l'art, le cahier des charges fonctionnel et l'analyse dimensionnelle du conditionnement (bidon de 4 850 ml et additif de 150 ml).
-\item Conçu la solution préliminaire en CAO 3D sous Onshape Professional et produit une vidéo 3D animée ainsi que des schémas explicatifs.
-\item Livré les phases de l'étude dans les délais impartis (3 JEH).
+\item Mené seul l'étude en 6 semaines : état de l'art, analyse des brevets, cahier des charges validé avec le client.
+\item Conçu sous Onshape un bouchon en 2 pièces sans joint, stockant un additif dans le bidon sans changer sa forme.
+\item Intégré les contraintes d'injection et de remplissage ; solution présentée en animation 3D et itérée avec le client.
 \end{itemize}
-
-\role{Mon Marché, Puteaux, France}{Juillet 2026}{Employé polyvalent -- Rayons et caisse.}
+\entrygap
+\role{Saint Joseph des Tanneries, séjour de vacances}{13 -- 27 juillet 2026}{Animateur bénévole, stage pratique BAFA (BAFA en cours)}
 \begin{itemize}
-\item Assuré la mise en rayon, la gestion et l'organisation des produits ainsi que la tenue de la surface de vente.
-\item Géré l'encaissement et l'accueil client avec rigueur et efficacité.
+\item Organisé et piloté les olympiades du séjour ; animé des activités sportives et des randonnées.
+\item Imaginé et animé des grands jeux scénarisés et des activités manuelles (dont un grand condor en carton).
+\item Accompagné les enfants tout au long du séjour, à leur écoute dans les moments difficiles.
 \end{itemize}
+\entrygap
+\role{Mon Marché, Puteaux}{Juillet 2026}{Employé polyvalent (job d'été) : mise en rayon, gestion des stocks, encaissement et accueil client}
 
+% ---------------- PROJETS ----------------
 \section{Projets sélectionnés}
-\role{PIX1 -- Grande échelle de camion de pompiers, ESILV}{2025 -- 2026}{Équipe de 6 personnes ; Prix d'Excellence Projet, équipe 401E (English Track).}
+\role{PIX1 (Projet Imagination et Exploration), ESILV}{2025 -- 2026}{Maquette d'échelle de pompiers à 3 axes de mouvement : équipe de 6 personnes, English Track}
 \begin{itemize}
-\item Conçu le mécanisme d'extension et d'élévation en CAO dans le cadre d'un prototype combinant impression 3D et découpe laser sur bois.
-\item Atteint une extension de 2,13$\times$ (objectif : 2$\times$), une élévation réglable de 0 à 90\textdegree, une rotation de 360\textdegree{} et une charge supportée de 2 kg (10$\times$ l'exigence).
-\item Développé une expérience pratique de la gestion des tolérances dans un assemblage multimatériaux.
+\item Conçu sous Onshape les mécanismes d'extension et d'élévation de l'échelle.
+\item Fabriqué et assemblé l'échelle en impression 3D et MDF découpé au laser, en gérant les tolérances entre matériaux.
+\item Dépassé tous les critères (extension $\times$2,13 pour $\times$2, rotation 360\textdegree{} pour 90\textdegree, charge 10$\times$ l'exigence) : Prix d'Excellence.
+\end{itemize}
+\entrygap
+\role{Extended Essay : pas d'hélice et poussée (IB Physics HL)}{2024 -- 2025}{Mémoire de recherche indépendant, théorique et expérimental}
+\begin{itemize}
+\item Conçu et réalisé un banc de mesure pour étudier la poussée d'une hélice selon le pas des pales (0--45\textdegree).
+\item Protocole rigoureux (variables contrôlées, essais répétés, incertitudes) ; moins de 15\,\% d'écart avec la théorie.
+\item Analysé les limites du dispositif et proposé des améliorations concrètes pour gagner en précision.
+\end{itemize}
+\entrygap
+\role{Distributeur automatique de médicaments : projet personnel IB MYP}{2021 -- 2022}{Prototype réalisé en autonomie, destiné aux personnes âgées ou handicapées}
+\begin{itemize}
+\item Appris seul la programmation Arduino (servomoteurs, écran LCD I2C, buzzer) pour une distribution automatique.
+\item Conçu et imprimé en 3D un boîtier modulaire en PLA, adaptable à la taille et au nombre de médicaments.
 \end{itemize}
 
-\role{Analyse du pas d'hélice et de la poussée dynamique -- IB Physics HL}{2024 -- 2025}{Étude indépendante théorique et expérimentale.}
+% ---------------- COMPÉTENCES ----------------
+\section{Compétences}
 \begin{itemize}
-\item Mesuré l'influence d'angles de pas de 0\textdegree{} à 45\textdegree{} sur la poussée d'une hélice à 3 000 tr/min à l'aide d'un banc d'essai conçu sur mesure.
-\item Conçu un support imprimé en 3D, exploité un moteur DC et un anémomètre ; calculé les forces en newtons et comparé les résultats à des modèles aérodynamiques.
+\item \textbf{Programmation :} Python, SQL et C\# (intermédiaire) ; Java, Kotlin et Arduino/C++ (débutant).
+\item \textbf{CAO et fabrication :} Onshape (avancé, 6 ans), Fusion 360 (intermédiaire, 3 ans), Tinkercad ; certifié Bambu Lab et Prusa ; découpe laser.
+\item \textbf{Méthodes d'ingénierie :} analyse fonctionnelle et cahier des charges, recherche de brevets, conception pour le moulage par injection, gestion des tolérances, électronique embarquée.
+\item \textbf{Informatique et réseaux :} Linux (Kali, Tails OS), machines virtuelles, serveur domestique (ZimaOS, Jellyfin), bureau à distance, VPN (Tailscale), GitHub.
 \end{itemize}
 
-\role{Distributeur automatique de médicaments -- Projet personnel IB MYP}{2021 -- 2022}{Prototype complet réalisé de façon autonome.}
+% ---------------- LANGUES ----------------
+\section{Langues}
+\textbf{Français :} langue maternelle \ \textbullet\  \textbf{Anglais :} C1 (TOEFL, 2026) \ \textbullet\  \textbf{Allemand, italien, espagnol :} débutant
+
+% ---------------- CENTRES D'INTÉRÊT ----------------
+\section{Centres d'intérêt}
 \begin{itemize}
-\item Conçu et imprimé en 3D un distributeur modulaire en PLA avec des modules qui s'aimantent entre eux, destiné à faciliter la prise de médicaments à heures fixes.
-\item Programmé un Arduino pour piloter des servomoteurs ; intégré un écran LCD avec module I2C et un buzzer pour les rappels.
-\item Résolu les problèmes de bibliothèques C++ et testé les matériaux.
+\item \textbf{Sport et engagement :} escalade en bloc (7a, 5 ans), natation (10 ans), tennis (7 ans), badminton (4 ans), scoutisme (6 ans).
+\item \textbf{Loisirs :} homelab (serveur auto-hébergé, VM, accès à distance), drones (formation AlphaTango C0--C2), impression 3D, science-fiction.
 \end{itemize}
 
-\section{Distinctions}
-\begin{itemize}
-\item 2026 -- Prix d'Excellence Projet PIX1, ESILV ; 2025 -- Baccalauréat International bilingue anglais/français ; certificat IB pour résultats remarquables en English B.
-\item 2024 -- Certificat IB de reconnaissance, attribut du profil « Principled » ; 2023 -- Diplôme bilingue MYP ; 2021 -- Brevet, mention Très Bien.
-\end{itemize}
-
-\section{Compétences et centres d'intérêt}
-\textbf{Programmation :} C\#, Java, Kotlin, Python, Arduino/C++.\\
-\textbf{Conception et prototypage :} CAO 3D, impression 3D, découpe laser, électronique embarquée, gestion des tolérances.\\
-\textbf{Langues :} français (langue maternelle), anglais (courant), italien (courant).\\
-\textbf{Autres :} résolution de problèmes, pensée analytique, travail en équipe, gestion de projet, pilotage de drones, cybersécurité.\\
-\textbf{Engagement et intérêts :} BAFA en cours (formation générale validée avec UCPA AURA ; stage pratique de 15 jours favorable en séjour de vacances avec Saint Joseph des Tanneries), scoutisme (6 ans), natation (10 ans), tennis (7 ans), badminton (4 ans).
 \end{document}
